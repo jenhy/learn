@@ -27,4 +27,4 @@ npx skills@latest add jenhy/learn
 
 ## 依赖
 
-无外部依赖。自包含 skill，无需安装 `teach`。
+无外部依赖。
