@@ -32,7 +32,7 @@
 
 ## Learning Ladder
 
-When the learning ladder tool is used, append a ladder table to MISSION.md:
+When the learning ladder tool is used, append a ladder table to MISSION.md. The number of levels is determined by Claude based on the topic size and target span — not fixed, but must cover at least the core 20% of knowledge.
 
 ```md
 ## Learning Ladder
@@ -41,9 +41,7 @@ When the learning ladder tool is used, append a ladder table to MISSION.md:
 |-------|---------------|-----------------|-------------------|
 | L1: ... | ... | ... | ... |
 | L2: ... | ... | ... | ... |
-| L3: ... | ... | ... | ... |
-| L4: ... | ... | ... | ... |
-| L5: ... | ... | ... | ... |
+| ... | ... | ... | ... |
 
 **Current level:** L{x}
 **Target level:** L{y}
