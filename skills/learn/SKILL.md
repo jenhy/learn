@@ -282,25 +282,37 @@ disable-model-invocation: true
 
 逐个 session 循环，对于每个 session 的每个要素：
 
-**3a. 学什么** — 你给出 2-3 种知识点组合方案，建议一种。只问这一句：
-> "Session {x}：关于学什么，我推荐 [方案]，因为 [理由]。你觉得呢？"
+**3a. 学什么** — 使用 `AskUserQuestion`，给出 2-3 种知识点组合方案，标注推荐：
 
-等用户确认或调整。
+> header: "Session {x} 学什么", question: "我推荐 [方案 A]，因为 [理由]。", options: [
+>   {label: "[方案 A]（推荐）", description: "[为什么推荐]"},
+>   {label: "[方案 B]", description: "[不同侧重点]"},
+>   {label: "[方案 C]", description: "[另一种思路]"}
+> ]
 
-**3b. 练习什么** — 你给出 2-3 种动手任务方案，建议一种。只问这一句：
-> "练习什么？我推荐 [方案]。你觉得呢？"
+**3b. 练习什么** — 使用 `AskUserQuestion`，给出 2-3 种动手任务方案，标注推荐：
 
-等用户确认或调整。
+> header: "Session {x} 练习", question: "我推荐 [方案 A]，因为 [理由]。", options: [
+>   {label: "[方案 A]（推荐）", description: "[为什么推荐]"},
+>   {label: "[方案 B]", description: "[不同难度/角度]"},
+>   {label: "[方案 C]", description: "[另一种方式]"}
+> ]
 
-**3c. 用哪些资源** — 引用信号筛选阶段的资源池，给出 2-3 种搭配方案，建议一种。只问这一句：
-> "用哪些资源？我推荐 [搭配方案]。你觉得呢？"
+**3c. 用哪些资源** — 使用 `AskUserQuestion`，引用信号筛选阶段的资源池，给出 2-3 种搭配方案，标注推荐：
 
-等用户确认或调整。
+> header: "Session {x} 资源", question: "我推荐 [搭配方案 A]，因为 [理由]。", options: [
+>   {label: "[搭配方案 A]（推荐）", description: "[为什么推荐]"},
+>   {label: "[搭配方案 B]", description: "[不同组合]"},
+>   {label: "[搭配方案 C]", description: "[另一种搭配]"}
+> ]
 
-**3d. 复盘什么** — 你给出 N 个检验问题，2-3 组不同侧重点的问题组合，建议一组。只问这一句：
-> "复盘什么？我推荐 [问题组合]。你觉得呢？"
+**3d. 复盘什么** — 使用 `AskUserQuestion`，给出 2-3 组不同侧重点的检验问题，标注推荐：
 
-等用户确认或调整。
+> header: "Session {x} 复盘", question: "我推荐 [问题组合 A]，侧重 [方向]。", options: [
+>   {label: "[问题组合 A]（推荐）", description: "[侧重点说明]"},
+>   {label: "[问题组合 B]", description: "[不同侧重点]"},
+>   {label: "[问题组合 C]", description: "[另一种侧重点]"}
+> ]
 
 一个 session 的 4 个要素确认完毕后，再进入下一个 session。禁止一次性列出所有 session。
 
